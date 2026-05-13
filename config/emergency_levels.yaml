@@ -1,0 +1,26 @@
+# 急诊级别定义
+
+emergency_levels:
+  - level: 1
+    name: "极急"
+    description: "威胁生命的紧急情况，需要立即处理"
+    priority_weight: 100
+    max_wait_hours: 1
+    color: "#FF0000"  # 红色
+    icon: "emergency"
+
+  - level: 2
+    name: "急"
+    description: "病情较重，需要短时间内处理"
+    priority_weight: 50
+    max_wait_hours: 4
+    color: "#FF8800"  # 橙色
+    icon: "alert"
+
+  - level: 3
+    name: "普通"
+    description: "一般病情，按常规等待分配"
+    priority_weight: 10
+    max_wait_hours: 24
+    color: "#00AA00"  # 绿色
+    icon: "normal"

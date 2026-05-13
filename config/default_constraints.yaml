@@ -1,0 +1,57 @@
+# 床位分配约束规则默认配置
+
+# 硬约束配置
+hard_constraints:
+  # 急诊患者优先分配
+  emergency_priority:
+    enabled: true
+    levels:
+      - level: 1
+        name: "极急"
+        priority: 100
+        max_wait_hours: 1
+      - level: 2
+        name: "急"
+        priority: 50
+        max_wait_hours: 4
+      - level: 3
+        name: "普通"
+        priority: 10
+        max_wait_hours: 24
+
+  # 科室床位配额不可超
+  dept_quota:
+    enabled: true
+    strict_mode: true  # true=严格不可超, false=软约束可超
+
+  # 男女床位分离
+  gender_separation:
+    enabled: true
+    strict_mode: true
+    allow_mixed_ward: false
+
+# 软约束配置
+soft_constraints:
+  # 等待时长最小化
+  waittime_optimization:
+    enabled: true
+    weight: 1.0
+    penalty_per_hour: 10  # 每等待1小时惩罚10分
+
+  # 病区床位利用率均衡
+  load_balancing:
+    enabled: true
+    weight: 0.5
+    target_occupancy: 0.85  # 目标占用率85%
+
+# 优化参数
+optimization:
+  time_limit_seconds: 30
+  population_size: 100
+  max_iterations: 1000
+
+# 输出配置
+output:
+  show_statistics: true
+  show_violations: true
+  format: "table"

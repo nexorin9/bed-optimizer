@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>住院床位实时智能调度系统</title>
+    <link rel="stylesheet" href="static/css/bed-grid.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 住院床位实时智能调度系统</h1>
+
+        <!-- 统计信息 -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="value" id="stat-total">--</div>
+                <div class="label">总床位数</div>
+            </div>
+            <div class="stat-item">
+                <div class="value" id="stat-empty">--</div>
+                <div class="label">空床</div>
+            </div>
+            <div class="stat-item">
+                <div class="value" id="stat-occupied">--</div>
+                <div class="label">占用</div>
+            </div>
+            <div class="stat-item">
+                <div class="value" id="stat-locked">--</div>
+                <div class="label">锁定</div>
+            </div>
+        </div>
+
+        <!-- 图例 -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #4CAF50;"></div>
+                <span>空床</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #FF9800;"></div>
+                <span>占用</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #F44336;"></div>
+                <span>锁定</span>
+            </div>
+        </div>
+
+        <!-- 病区选择器 -->
+        <div class="ward-selector" id="ward-buttons">
+            <button class="ward-btn" data-ward="ward-1">内科一病区</button>
+            <button class="ward-btn" data-ward="ward-2">内科二病区</button>
+            <button class="ward-btn" data-ward="ward-3">外科一病区</button>
+            <button class="ward-btn" data-ward="ward-4">外科二病区</button>
+        </div>
+
+        <!-- 床位网格 -->
+        <div id="bed-grid" class="bed-grid">
+            <!-- 床位将通过JS动态渲染 -->
+        </div>
+
+        <!-- 推荐分配方案区域 -->
+        <div class="recommendation-section">
+            <h2>📋 优化推荐方案</h2>
+            <table class="recommendation-table">
+                <thead>
+                    <tr>
+                        <th>患者姓名</th>
+                        <th>推荐床位</th>
+                        <th>科室</th>
+                        <th>急诊级别</th>
+                    </tr>
+                </thead>
+                <tbody id="recommendation-list">
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #999;">暂无推荐方案</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button id="run-optimize" style="margin-top: 15px; padding: 10px 20px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                🔄 重新优化
+            </button>
+        </div>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- 床位详情弹窗 -->
+    <div id="bed-detail" class="bed-detail">
+        <button class="close-btn" id="close-detail">&times;</button>
+        <h3>床位详情</h3>
+        <div id="bed-detail-content">
+            <!-- 动态内容 -->
+        </div>
+    </div>
+
+    <script src="static/js/bed-grid.js"></script>
+</body>
+</html>

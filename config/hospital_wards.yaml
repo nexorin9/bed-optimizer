@@ -1,0 +1,72 @@
+# 医院病区配置
+
+wards:
+  - ward_id: "INT-01"
+    name: "内科一病区"
+    department: "内科"
+    total_beds: 30
+    quota: 30
+    gender_restriction: "none"  # none, male, female
+
+  - ward_id: "INT-02"
+    name: "内科二病区"
+    department: "内科"
+    total_beds: 28
+    quota: 28
+    gender_restriction: "none"
+
+  - ward_id: "INT-03"
+    name: "内科三病区"
+    department: "内科"
+    total_beds: 32
+    quota: 32
+    gender_restriction: "none"
+
+  - ward_id: "SUR-01"
+    name: "外科一病区"
+    department: "外科"
+    total_beds: 35
+    quota: 35
+    gender_restriction: "none"
+
+  - ward_id: "SUR-02"
+    name: "外科二病区"
+    department: "外科"
+    total_beds: 30
+    quota: 30
+    gender_restriction: "none"
+
+  - ward_id: "SUR-03"
+    name: "外科三病区"
+    department: "外科"
+    total_beds: 28
+    quota: 28
+    gender_restriction: "none"
+
+  - ward_id: "GYN-01"
+    name: "妇科病区"
+    department: "妇科"
+    total_beds: 25
+    quota: 25
+    gender_restriction: "female"
+
+  - ward_id: "PED-01"
+    name: "儿科病区"
+    department: "儿科"
+    total_beds: 20
+    quota: 20
+    gender_restriction: "none"
+
+  - ward_id: "ICU-01"
+    name: "重症医学科"
+    department: "ICU"
+    total_beds: 15
+    quota: 15
+    gender_restriction: "none"
+
+  - ward_id: "CCU-01"
+    name: "心脏重症监护"
+    department: "心内科"
+    total_beds: 12
+    quota: 12
+    gender_restriction: "none"
